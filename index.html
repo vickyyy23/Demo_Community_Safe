@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Demo del Módulo de Registro y Gestión de Incidentes de Seguridad Comunitaria.">
+  <title>Incidentes Comunitarios | Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Inicio">
+      <span class="brand-mark">SC</span>
+      <span><strong>Seguridad Comunitaria</strong><small>Módulo de registro de incidentes</small></span>
+    </a>
+    <span class="demo-tag">DEMO</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">PANEL DE CONTROL</p>
+        <h1>Registro de incidentes</h1>
+        <p class="welcome-copy">Centraliza los reportes de seguridad de tu comunidad en un solo lugar.</p>
+      </div>
+      <button class="button button-primary" id="open-form-button">＋ Registrar incidente</button>
+    </section>
+
+    <section class="stats" aria-label="Resumen de incidentes">
+      <article class="stat-card"><span class="stat-icon blue">▤</span><div><p>Total de incidentes</p><strong id="total-count">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon orange">!</span><div><p>Prioridad alta</p><strong id="high-count">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Registrados hoy</p><strong id="today-count">0</strong></div></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>Incidentes registrados</h2><p>Consulta y filtra los reportes de ejemplo.</p></div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Buscar por código, sector o categoría..." aria-label="Buscar incidentes"></label>
+      </div>
+      <div class="filters">
+        <label>Prioridad
+          <select id="priority-filter">
+            <option value="">Todas</option><option>Alta</option><option>Media</option><option>Baja</option>
+          </select>
+        </label>
+        <label>Categoría
+          <select id="category-filter">
+            <option value="">Todas</option>
+            <option>Robo</option><option>Vandalismo</option><option>Actividad sospechosa</option><option>Daño a propiedad</option><option>Otro</option>
+          </select>
+        </label>
+        <button class="button button-light" id="clear-filters">Limpiar filtros</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Código</th><th>Incidente</th><th>Sector</th><th>Fecha</th><th>Prioridad</th><th></th></tr></thead>
+          <tbody id="incident-table">
+            <tr><td colspan="6" class="empty">Cargando registros...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-footnote">Los registros iniciales son datos ficticios para demostración.</p>
+    </section>
+
+    <section class="info-note">
+      <span class="info-symbol">i</span>
+      <p><strong>Versión demostrativa:</strong> esta página funciona en el navegador y guarda los nuevos registros en el almacenamiento local del dispositivo. No está conectada a PHP ni a una base de datos MySQL.</p>
+    </section>
+  </main>
+
+  <dialog id="incident-dialog" class="dialog">
+    <form id="incident-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">NUEVO REPORTE</p><h2>Registrar incidente</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Cerrar">×</button></div>
+      <div class="form-grid">
+        <label>Fecha del incidente <input type="date" id="incident-date" required></label>
+        <label>Categoría
+          <select id="incident-category" required>
+            <option value="">Selecciona una categoría</option>
+            <option>Robo</option><option>Vandalismo</option><option>Actividad sospechosa</option><option>Daño a propiedad</option><option>Otro</option>
+          </select>
+        </label>
+        <label>Prioridad
+          <select id="incident-priority" required><option value="">Selecciona</option><option>Alta</option><option>Media</option><option>Baja</option></select>
+        </label>
+        <label>Sector o ubicación <input type="text" id="incident-sector" maxlength="80" placeholder="Ej. Barrio Central" required></label>
+        <label class="full">Descripción <textarea id="incident-description" rows="4" maxlength="500" placeholder="Describe brevemente lo ocurrido..." required></textarea></label>
+        <label class="full">Nombre del reportante <input type="text" id="reporter-name" maxlength="100" placeholder="Nombres y apellidos" required></label>
+        <label class="full">Evidencia (opcional) <input type="file" id="incident-evidence" accept=".jpg,.jpeg,.png,.pdf"></label>
+      </div>
+      <p class="form-hint">Demo: solo se guarda el nombre del archivo seleccionado, no se carga el archivo.</p>
+      <div class="dialog-actions"><button type="button" class="button button-light" id="cancel-dialog">Cancelar</button><button type="submit" class="button button-primary">Guardar reporte</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detail-dialog" class="dialog detail-dialog">
+    <div class="dialog-heading"><div><p class="eyebrow">DETALLE DEL REPORTE</p><h2 id="detail-title">Incidente</h2></div><button type="button" class="close-button" id="close-detail" aria-label="Cerrar">×</button></div>
+    <div id="detail-content" class="detail-content"></div>
+  </dialog>
+
+  <footer><p>Proyecto académico · Módulo de Registro y Gestión de Incidentes de Seguridad Comunitaria</p></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
